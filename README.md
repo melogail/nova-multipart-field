@@ -12,23 +12,24 @@ A Nova field for **multiple file uploads** on create/update forms. It provides a
 1. [Requirements](#requirements)
 2. [Installation](#installation)
 3. [Feature overview](#feature-overview)
-4. [Registering the field in Nova](#registering-the-field-in-nova)
-5. [Minimal resource example](#minimal-resource-example)
-6. [Database and Eloquent model](#database-and-eloquent-model)
-7. [Fluent API reference](#fluent-api-reference)
-8. [Editing existing files (update)](#editing-existing-files-update)
-9. [Default storage behavior](#default-storage-behavior)
-10. [Custom `store()` callback](#custom-store-callback)
-11. [Validation](#validation)
-12. [How the HTTP request looks](#how-the-http-request-looks)
-13. [End-user experience (form UI)](#end-user-experience-form-ui)
-14. [Custom field CSS (thumbnails)](#custom-field-css-thumbnails)
-15. [Preview URLs (`preview()`)](#preview-urls-preview)
-16. [Detail and index views](#detail-and-index-views)
-17. [Download and delete](#download-and-delete)
-18. [Building frontend assets](#building-frontend-assets)
-19. [Troubleshooting](#troubleshooting)
-20. [Summary](#summary)
+4. [Screenshots](#screenshots)
+5. [Registering the field in Nova](#registering-the-field-in-nova)
+6. [Minimal resource example](#minimal-resource-example)
+7. [Database and Eloquent model](#database-and-eloquent-model)
+8. [Fluent API reference](#fluent-api-reference)
+9. [Editing existing files (update)](#editing-existing-files-update)
+10. [Default storage behavior](#default-storage-behavior)
+11. [Custom `store()` callback](#custom-store-callback)
+12. [Validation](#validation)
+13. [How the HTTP request looks](#how-the-http-request-looks)
+14. [End-user experience (form UI)](#end-user-experience-form-ui)
+15. [Custom field CSS (thumbnails)](#custom-field-css-thumbnails)
+16. [Preview URLs (`preview()`)](#preview-urls-preview)
+17. [Detail and index views](#detail-and-index-views)
+18. [Download and delete](#download-and-delete)
+19. [Building frontend assets](#building-frontend-assets)
+20. [Troubleshooting](#troubleshooting)
+21. [Summary](#summary)
 
 ---
 
@@ -92,6 +93,30 @@ From your Laravel application root (paths may match your project):
 | **Index** | **Shown by default** (`showOnIndex = true`): document icon + **badge count**; tooltip lists up to five basenames. |
 | **Detail** | **Side-by-side** previews (when URLs exist), per-file **View** / **Download**, fallback toolbar download. |
 | **Validation** | Parent attribute as `array`; per-upload rules on `{attribute}.*`; optional `{attribute}_existing` as JSON string. |
+
+---
+
+## Screenshots
+
+Examples from a Nova **Documents** resource using `MultipartField` for the **Documents** column.
+
+### Index
+
+On the resource index, the field shows a **document icon** and a **badge** with the file count; hover the cell for a tooltip listing file names (see [Detail and index views](#detail-and-index-views)).
+
+![MultipartField on a Nova resource index table](docs/images/nova-index.png)
+
+### Detail
+
+With **`preview()`** configured, stored files render as **thumbnails** in a row, each with **View** and **Download** links.
+
+![MultipartField on a Nova resource detail page](docs/images/nova-detail.png)
+
+### Create / edit form
+
+The **drag-and-drop** zone shows the primary prompt, **accepted extensions** (from `accept()`), and optional **help** text (e.g. per-file size rules via `help()`).
+
+![MultipartField on a Nova create or edit form](docs/images/nova-create.png)
 
 ---
 
